@@ -37,3 +37,21 @@ class ServicoEmail:
 
             servidor.send_message(mensagem)
 
+def verificar_conexao(self) -> bool:
+        try:
+
+            with smtplib.SMTP(
+                self.host,
+                self.porta,
+                timeout=5
+            ) as servidor:
+
+                codigo, resposta = servidor.noop()
+
+                return codigo == 250
+
+        except (smtplib.SMTPException, OSError):
+
+            return False
+
+
