@@ -267,3 +267,44 @@ footer {
     font-size: 11px;
     letter-spacing: 0.5px;
 }
+
+/* ------------- Estilização do link em formato de botão */
+.btn-link {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    /* Estilo principal (verde preenchido) */
+    background: var(--primaria-gradiente);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(79, 144, 95, 0.3);
+}
+
+.btn-link:hover {
+    background: var(--primaria-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(108, 157, 92, 0.35);
+}
+
+/* Se usar class="btn-link secundario" para ficar mais discreto */
+.btn-link.secundario {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--borda);
+    color: var(--analogo-b);
+    box-shadow: none;
+}
+
+.btn-link.secundario:hover {
+    background: rgba(92, 157, 140, 0.12);
+    border-color: rgba(92, 157, 140, 0.3);
+    color: #ffffff;
+}

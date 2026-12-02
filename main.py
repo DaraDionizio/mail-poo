@@ -56,7 +56,9 @@ def inicio():
         BASE_DIR / "static" / "index.html"
     )
 
-
+@app.get("/nova-senha")
+def ler_nova_senha():
+    return FileResponse("static/nova-senha.html")
 
 @app.get("/health")
 def health():
