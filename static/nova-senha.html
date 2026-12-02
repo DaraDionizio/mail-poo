@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senac Auth - Nova Senha</title>
+    <link rel="stylesheet" href="/static/css/cadastro.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <span class="marca">SENAC AUTH</span>
+            <p>Redefinição de credenciais</p>
+        </header>
+
+        <!-- TELA DE CADASTRO DE NOVA SENHA -->
+        <section id="tela-nova-senha">
+            <h1>Criar nova senha</h1>
+            <p>Digite sua nova senha abaixo e confirme para atualizar seu acesso.</p>
+            
+            <form id="form-nova-senha">
+                <label for="nova-senha">Nova senha</label>
+                <input 
+                    type="password" 
+                    id="nova-senha" 
+                    minlength="6" 
+                    placeholder="Mínimo 6 caracteres" 
+                    autocomplete="new-password" 
+                    required
+                >
+
+                <label for="confirmar-senha">Confirmar nova senha</label>
+                <input 
+                    type="password" 
+                    id="confirmar-senha" 
+                    minlength="6" 
+                    placeholder="Repita a nova senha" 
+                    autocomplete="new-password" 
+                    required
+                >
+
+                <!-- Mensagem visual de status (opcional para ligar no JS depois) -->
+                <span id="status-senha" class="dica-senha">As senhas precisam ser iguais.</span>
+                
+                <button type="submit" id="btn-confirmar-senha">Confirmar nova senha</button>
+            </form>
+
+            <div class="acoes-rodape">
+                <a href="login.html" class="link-secundario">Cancelar e voltar para o login</a>
+            </div>
+        </section>
+
+        <!-- TELA DE CONFIRMAÇÃO DE SENHA ALTERADA (Oculta por padrão) -->
+        <section id="tela-senha-alterada" hidden>
+            <div class="icone-sucesso" aria-hidden="true">&#10003;</div>
+            <h1>Senha redefinida!</h1>
+            <p>Sua nova senha foi cadastrada com sucesso. Você já pode acessar sua conta.</p>
+            <span class="status-verificado">Acesso atualizado</span>
+            <a href="login.html" class="btn-link">Ir para o login</a>
+        </section>
+
+        <div id="feedback" role="status"></div>
+        <footer>Python + FastAPI + JavaScript + Mailpit</footer>
+    </main>
+</body>
+</html>

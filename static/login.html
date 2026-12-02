@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senac Auth - Login</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <span class="marca">SENAC AUTH</span>
+            <p>Sistema de autenticação</p>
+        </header>
+
+        <!-- TELA DE LOGIN -->
+        <section id="tela-login">
+            <h1>Acesse sua conta</h1>
+            <p>Informe seu e-mail cadastrado para continuar.</p>
+            
+            <form id="form-login">
+                <label for="email-login">E-mail</label>
+                <input type="email" id="email-login" placeholder="maria@exemplo.com" autocomplete="email" required>
+                
+                <!-- Caso decida usar senha no futuro, basta descomentar abaixo:
+                <div class="label-row">
+                    <label for="senha-login">Senha</label>
+                    <a href="#tela-esqueci-senha" class="link-inline">Esqueci minha senha</a>
+                </div>
+                <input type="password" id="senha-login" placeholder="••••••••" autocomplete="current-password" required>
+                -->
+
+                <button type="submit">Entrar</button>
+            </form>
+
+            <div class="acoes-rodape">
+                <a href="#tela-esqueci-senha" id="link-esqueci-senha" class="link-secundario">Esqueci minha senha / Não recebi o código</a>
+                <p class="texto-alternativo">Ainda não tem conta? <a href="index.html">Cadastre-se</a></p>
+            </div>
+        </section>
+
+        <!-- TELA ESQUECI MINHA SENHA (Remova o atributo 'hidden' para visualizar) -->
+        <section id="tela-esqueci-senha" hidden>
+            <h1>Recuperar acesso</h1>
+            <p>Informe o e-mail associado à sua conta. Enviaremos um código de verificação para redefinir seu acesso.</p>
+            
+            <form id="form-recuperacao">
+                <label for="email-recuperacao">E-mail cadastrado</label>
+                <input type="email" id="email-recuperacao" placeholder="maria@exemplo.com" autocomplete="email" required>
+                
+                <button type="submit">Enviar código de recuperação</button>
+            </form>
+
+            <button type="button" id="btn-voltar-login" class="secundario">Voltar para o login</button>
+            <a href="http://localhost:8025" target="_blank" rel="noopener noreferrer" class="link-mailpit">Consultar e-mail no Mailpit</a>
+        </section>
+
+        <div id="feedback" role="status"></div>
+        <footer>Python + FastAPI + JavaScript + Mailpit</footer>
+    </main>
+</body>
+</html>

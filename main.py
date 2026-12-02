@@ -1,8 +1,11 @@
 import smtplib
-
 from threading import Lock
-
 from fastapi import FastAPI, HTTPException
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+
 
 from services import (
     ServicoEmail,
@@ -24,6 +27,14 @@ app = FastAPI(
     version="1.0.0"
 )
 
+BASE_DIR = Path(__file__).resolve().parent
+
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static"
+)
+
 
 # Instanciando os serviços
 
@@ -38,13 +49,13 @@ autenticacao = ServicoAutenticacao(servico_email)
 lock = Lock()
 
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def inicio():
 
-    return {
-        "aplicacao": "Senac Auth",
-        "versao": "1.0.0"
-    }
+    return FileResponse(
+        BASE_DIR / "static" / "index.html"
+    )
+
 
 
 @app.get("/health")

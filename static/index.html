@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senac Auth</title>
+    <link rel="stylesheet" href="/static/css/estilo.css">
+    <script type="module" src="/static/js/main.js"></script>
+</head>
+<body>
+    <main class="container">
+        <header><span class="marca">SENAC AUTH</span><p>Sistema de verificação de e-mail</p></header>
+        <section id="tela-cadastro">
+            <h1>Crie sua conta</h1><p>Informe seus dados para começar.</p>
+            <form id="form-cadastro">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" minlength="2" maxlength="100" placeholder="Maria Silva" autocomplete="name" required>
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="maria@exemplo.com" autocomplete="email" required>
+                <button type="submit">Cadastrar</button>
+            </form>
+        </section>
+        <section id="tela-verificacao" hidden>
+            <h1>Verifique seu e-mail</h1><p>Enviamos um código de verificação para:</p>
+            <strong id="email-destinatario"></strong>
+            <form id="form-verificacao">
+                <label for="codigo">Código de verificação</label>
+                <input type="text" id="codigo" maxlength="6" minlength="6" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" placeholder="000000" required>
+                <button type="submit">Confirmar e-mail</button>
+            </form>
+            <button type="button" id="btn-reenviar" class="secundario">Reenviar código</button>
+            <a href="http://localhost:8025" target="_blank" rel="noopener noreferrer" class="link-mailpit">Consultar e-mail no Mailpit</a>
+        </section>
+        <section id="tela-sucesso" hidden>
+            <div class="icone-sucesso" aria-hidden="true">&#10003;</div>
+            <h1>E-mail confirmado!</h1><p id="mensagem-sucesso"></p>
+            <span class="status-verificado">Usuário verificado</span>
+            <button type="button" id="btn-novo-cadastro">Novo cadastro</button>
+        </section>
+        <div id="feedback" role="status"></div>
+        <footer>Python + FastAPI + JavaScript + Mailpit</footer>
+    </main>
+</body>
+</html>

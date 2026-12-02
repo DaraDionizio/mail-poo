@@ -37,7 +37,7 @@ class ServicoEmail:
 
             servidor.send_message(mensagem)
 
-def verificar_conexao(self) -> bool:
+    def verificar_conexao(self) -> bool:
         try:
 
             with smtplib.SMTP(
